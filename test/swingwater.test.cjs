@@ -53,7 +53,7 @@ const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.md': 'text/plain; charset=utf-8'
 };
-const ALLOWED = new Set(['index.html', 'style.css', 'game.js', 'levels.js']);
+const ALLOWED = new Set(['index.html', 'style.css', 'game.js', 'game-ui.js', 'game-render.js', 'levels.js']);
 
 function startServer() {
   return new Promise((resolve) => {
@@ -259,6 +259,7 @@ async function waitReady(page) {
     check(s.state === 'swing' && s.theta > st0.theta + 0.15, 'lantern moves right while swinging after a push', 'theta ' + st0.theta.toFixed(2) + ' -> ' + s.theta.toFixed(2));
     check(Math.hypot(s.x - st0.x, s.y - st0.y) > 25, 'lantern position changes on screen coordinates', 'moved ' + Math.hypot(s.x - st0.x, s.y - st0.y).toFixed(1));
     check(s.pushes >= 2, 'holding the button pushes again after a moment', 'pushes ' + s.pushes);
+    const thetaBeforeRelease = s.theta;
     await page.mouse.up();
     s = await stateOf(page);
     check(s.state === 'fly' && s.holding === 0, 'releasing the mouse lets go of the rope', 'state ' + s.state);
@@ -355,6 +356,7 @@ async function waitReady(page) {
     // -----------------------------------------------------------------------
     await page.reload({ waitUntil: 'load' });
     await waitReady(page);
+    s = await stateOf(page);
     check(/Level 2/.test(await page.locator('#btn-play').innerText()), 'Play button offers the next level after reload', await page.locator('#btn-play').innerText());
     const save2 = await page.evaluate(() => JSON.parse(localStorage.getItem('swingwater.save.v1')));
     check(save2.stars['1'] === 3 && save2.best['1'] === plan1.pushes, 'stars and best pushes survive a reload');
