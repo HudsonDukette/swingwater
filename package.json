@@ -1,0 +1,22 @@
+{
+  "name": "swingwater",
+  "version": "1.0.0",
+  "description": "Swingwater - a rope-and-hook lantern swing game for the browser (itch.io build).",
+  "main": "game.js",
+  "scripts": {
+    "test": "node test/swingwater.test.cjs",
+    "tune": "node tools/tune.cjs"
+  },
+  "keywords": [
+    "game",
+    "canvas",
+    "itchio"
+  ],
+  "author": "Hudson Dukette",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}
